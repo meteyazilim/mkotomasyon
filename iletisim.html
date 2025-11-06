@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MK Otomasyon | İletişim</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <style>
+        /* Renk Tanımları: Siyah, Altın, Beyaz */
+        :root {
+            --color-black: #0a0a0a;     
+            --color-off-black: #1f1f1f; 
+            --color-white: #ffffff;     
+            --color-gold: #ffc107;      
+            --color-light-gray: #aaaaaa;
+        }
+
+        /* --- Genel Stiller ve Sıfırlama --- */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Arial', sans-serif; 
+            line-height: 1.6;
+            background-color: var(--color-black) !important; 
+            color: var(--color-white) !important;          
+            overflow-x: hidden; 
+        }
+        .container { width: 90%; max-width: 1300px; margin: 0 auto; }
+        h1, h2, h3 { color: var(--color-gold); margin-bottom: 0.5em; text-transform: uppercase; font-weight: 700; }
+        section { padding: 80px 0; border-bottom: 1px solid var(--color-off-black); text-align: center; }
+        
+        /* --- HEADER STİLLERİ --- */
+        .main-header {
+            background-color: var(--color-black);
+            border-bottom: 2px solid var(--color-gold);
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .main-header .container { display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 1.6em; font-weight: 700; color: var(--color-gold); }
+        .logo strong { color: var(--color-white); }
+        .main-nav ul { list-style: none; display: flex; }
+        .main-nav ul li a { text-decoration: none; color: var(--color-white); padding: 10px 15px; display: block; transition: color 0.3s, border-bottom 0.3s; }
+        .main-nav ul li a:hover,
+        .main-nav ul li a.active { color: var(--color-gold); border-bottom: 2px solid var(--color-gold); }
+
+        /* --- SAYFA BAŞLIĞI STİLLERİ --- */
+        .page-hero { padding: 80px 0 40px 0; background-color: var(--color-off-black); text-align: center; }
+        
+        /* --- İLETİŞİM BİLGİLERİ STİLLERİ --- */
+        .contact-details { 
+            display: flex; 
+            justify-content: space-around; 
+            flex-wrap: wrap; 
+            margin-top: 50px;
+            text-align: center;
+        }
+        .contact-item {
+            flex-basis: 30%;
+            min-width: 280px;
+            margin-bottom: 30px;
+            padding: 20px;
+            background-color: var(--color-off-black);
+            border-radius: 8px;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .contact-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+        .contact-item i {
+            color: var(--color-gold);
+            font-size: 2.5em;
+            margin-bottom: 15px;
+        }
+        .contact-item h3 {
+            color: var(--color-white);
+            font-size: 1.2em;
+            margin-bottom: 10px;
+        }
+        .contact-item p {
+            color: var(--color-light-gray);
+            font-size: 1em;
+        }
+
+        /* --- HARİTA STİLLERİ --- */
+        .map-section {
+            padding: 0;
+            border-bottom: none;
+            text-align: left;
+        }
+        .map-wrapper {
+            width: 100%;
+            height: 500px; 
+            background-color: var(--color-off-black);
+            overflow: hidden;
+            border-top: 5px solid var(--color-gold);
+            margin-top: 30px;
+        }
+        /* Haritanın kendisi (API çıktısı) buraya yerleşecektir */
+        .map-wrapper > div { 
+            width: 100%;
+            height: 100%;
+        }
+
+        /* --- CTA ve FOOTER STİLLERİ --- */
+        .btn { display: inline-block; padding: 12px 25px; text-decoration: none; border-radius: 5px; font-weight: 600; border: 2px solid transparent; transition: all 0.3s; margin-right: 15px; }
+        .btn-primary { background-color: var(--color-gold); color: var(--color-black); }
+        .btn-primary:hover { background-color: transparent; color: var(--color-gold); border-color: var(--color-gold); }
+        .cta { background-color: var(--color-gold); padding: 60px 0; }
+        .cta .container { display: flex; justify-content: space-between; align-items: center; max-width: 1000px; }
+        .cta h2 { color: var(--color-black); margin: 0; font-size: 2.2em; }
+        .cta .btn { background-color: var(--color-black); color: var(--color-gold); border-color: var(--color-black); padding: 15px 35px; border-radius: 50px; }
+        .cta .btn:hover { background-color: var(--color-off-black) !important; }
+
+        .main-footer { background-color: var(--color-off-black); color: var(--color-white); padding-top: 50px; }
+        .main-footer .container { display: flex; justify-content: space-between; padding-bottom: 30px; flex-wrap: wrap; }
+        .footer-col { flex: 1; min-width: 200px; margin-bottom: 20px; text-align: left; }
+        .footer-col h4 { color: var(--color-gold); margin-bottom: 15px; }
+        .footer-col ul { list-style: none; }
+        .footer-col ul li a { color: var(--color-light-gray); text-decoration: none; display: block; margin-bottom: 8px; transition: color 0.3s; }
+        .footer-col ul li a:hover { color: var(--color-gold); }
+        .copyright { text-align: center; padding: 15px 0; border-top: 1px solid var(--color-off-black); background-color: var(--color-black); }
+
+        /* --- Animasyon Tanımı --- */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-on-scroll { opacity: 0; }
+        
+        /* --- Mobil Uyumlu Navigasyon İkonu --- */
+        .menu-toggle {
+            display: none; /* Varsayılan olarak gizli */
+            color: var(--color-gold);
+            font-size: 1.8em;
+            cursor: pointer;
+        }
+
+        /* --- RESPONSIVE AYARLAR (768px Altı) --- */
+        @media (max-width: 768px) {
+            
+            /* Genel Düzen */
+            .container { width: 95%; }
+            section { padding: 60px 0; }
+            
+            /* Header ve Navigasyon */
+            .main-header .container { 
+                justify-content: space-between; /* Logo ve menü ikonunu ayırır */
+            }
+            .main-nav { 
+                display: none; /* Menüyü mobil görünümde tamamen gizle */
+                position: absolute;
+                top: 60px; /* Header yüksekliğinden sonra başlasın */
+                left: 0;
+                width: 100%;
+                background-color: var(--color-black);
+                border-top: 1px solid var(--color-gold);
+            }
+            .main-nav.active { /* Tıklandığında menüyü gösterir */
+                display: block;
+            }
+            .main-nav ul {
+                flex-direction: column; /* Menü linklerini alt alta sırala */
+                text-align: center;
+                padding: 10px 0;
+            }
+            .main-nav ul li a {
+                padding: 15px 0;
+                border-bottom: 1px solid var(--color-off-black);
+            }
+            .menu-toggle {
+                display: block; /* Mobil ikonu göster */
+            }
+
+            /* Ana Başlık (Hero) */
+            .page-hero h1, .hero h1 {
+                font-size: 1.8em;
+            }
+            .hero p {
+                font-size: 1em;
+            }
+
+            /* Ürün/Hizmet Listeleri */
+            .product-list, .service-list {
+                grid-template-columns: 1fr; /* Tek sütun yap */
+            }
+
+            /* İletişim Detayları ve Footer */
+            .contact-details {
+                flex-direction: column;
+            }
+            .contact-item {
+                flex-basis: 100%;
+                min-width: unset;
+            }
+            .cta .container {
+                flex-direction: column;
+                text-align: center;
+            }
+            .cta h2 {
+                font-size: 1.5em;
+                margin-bottom: 20px;
+            }
+            .main-footer .container {
+                flex-direction: column;
+            }
+            .footer-col {
+                min-width: 100%;
+                text-align: center;
+                margin-bottom: 20px;
+            }
+        }
+        /* --- FORM STİLLERİ --- */
+        .contact-form {
+            max-width: 600px;
+            margin: 0 auto;
+            text-align: left;
+            background-color: var(--color-off-black);
+            padding: 30px;
+            border-radius: 8px;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .contact-form label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--color-white);
+        }
+        .contact-form input[type="text"],
+        .contact-form input[type="email"],
+        .contact-form input[type="tel"],
+        .contact-form textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--color-black);
+            background-color: var(--color-black);
+            color: var(--color-white);
+            border-radius: 4px;
+            box-sizing: border-box; /* Padding'in genişliğe dahil olmasını sağlar */
+            transition: border-color 0.3s;
+        }
+        .contact-form input:focus,
+        .contact-form textarea:focus {
+            outline: none;
+            border-color: var(--color-gold);
+        }
+        .contact-form textarea {
+            resize: vertical; /* Sadece dikey olarak boyut değiştirmeye izin verir */
+        }
+        .contact-form .btn-primary {
+            width: 100%;
+            padding: 15px;
+            font-size: 1.1em;
+            cursor: pointer;
+        }
+        /* --- YENİ FORM STİLLERİ (PROFESYONEL GÖRÜNÜM) --- */
+        .contact-form-section {
+             background-color: var(--color-off-black); /* Form bölümüne hafif arka plan ekledik */
+             padding: 60px 0;
+        }
+        .contact-form {
+            max-width: 700px;
+            margin: 0 auto;
+            text-align: left;
+            background-color: var(--color-black); /* Formun kendi arka planı daha koyu */
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.5); /* Hafif gölge ekledik */
+            border: 1px solid var(--color-off-black);
+        }
+        .form-group {
+            margin-bottom: 25px;
+        }
+        .contact-form label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--color-gold); /* Label rengini altın yaptık */
+            font-size: 0.95em;
+        }
+        .contact-form input[type="text"],
+        .contact-form input[type="email"],
+        .contact-form input[type="tel"],
+        .contact-form textarea {
+            width: 100%;
+            padding: 14px; /* Padding artırıldı */
+            border: 1px solid var(--color-off-black);
+            background-color: var(--color-off-black); /* Giriş alanları biraz açık siyah */
+            color: var(--color-white);
+            border-radius: 6px;
+            box-sizing: border-box;
+            transition: border-color 0.3s;
+        }
+        .contact-form input:focus,
+        .contact-form textarea:focus {
+            outline: none;
+            border-color: var(--color-gold);
+            box-shadow: 0 0 5px var(--color-gold); /* Fokuslandığında parlatma */
+        }
+        .contact-form textarea {
+            resize: vertical;
+        }
+        .contact-form .btn-primary {
+            width: 100%;
+            padding: 16px;
+            font-size: 1.1em;
+            cursor: pointer;
+            border-radius: 6px;
+        }
+    </style>
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="container">
+            <div class="logo">MK ELEKTRİK & OTOMASYON</div>
+            <div class="menu-toggle">
+                <i class="fas fa-bars"></i>
+            </div>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="index.html">Ana Sayfa</a></li>
+                    <li><a href="urunler.html">Ürünler</a></li>
+                    <li><a href="hakkimizda.html">Hakkımızda</a></li>
+                    <li><a href="iletisim.html" class="active">İletişim</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="page-hero">
+        <div class="container animate-on-scroll" data-delay="0.1s">
+            <h1>BİZE ULAŞIN</h1>
+            <p style="color: var(--color-light-gray); font-size: 1.1em;">Tüm proje, teklif ve teknik destek talepleriniz için bize bir telefon kadar yakınsınız.</p>
+        </div>
+    </section>
+
+    <section>
+        <div class="container animate-on-scroll" data-delay="0.2s">
+            <h2>İLETİŞİM KANALLARIMIZ</h2>
+            
+            <div class="contact-details">
+                <div class="contact-item animate-on-scroll" data-delay="0.3s">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <h3>ADRESİMİZ</h3>
+                    <p>Ostim OSB, 1354. Cadde, 06374 Yenimahalle/Ankara</p>
+                </div>
+                <div class="contact-item animate-on-scroll" data-delay="0.4s">
+                    <i class="fas fa-phone"></i>
+                    <h3>TELEFON</h3>
+                    <p>Merkez Ofis: 0312 354 41 00</p>
+                    <p>Mobil (Acil Destek): +90 551 502 23 28</p>
+                </div>
+                <div class="contact-item animate-on-scroll" data-delay="0.5s">
+                    <i class="fas fa-envelope"></i>
+                    <h3>E-POSTA</h3>
+                    <p>Genel: info@mkotomasyon.com.tr</p>
+                    <p>Teklif: teklif@mkotomasyon.com.tr</p>
+                </div>
+            </div>
+        </div>
+    </section>
+<section class="contact-form-section">
+        <div class="container animate-on-scroll" data-delay="0.7s">
+            <h2>HIZLI MESAJ GÖNDERİN</h2>
+            <p style="color: var(--color-light-gray); margin-bottom: 30px;">Proje, teklif veya teknik destek talepleriniz için bize ulaşın. Size en kısa sürede dönüş yapacağız.</p>
+
+            <form action="https://formspree.io/f/mpwoqyra" method="POST" class="contact-form">
+                
+                <div class="form-group">
+                    <label for="name">Adınız Soyadınız *</label>
+                    <input type="text" id="name" name="Ad Soyad" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">E-posta Adresiniz *</label>
+                    <input type="email" id="email" name="E-posta" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">Telefon Numaranız</label>
+                    <input type="tel" id="phone" name="Telefon">
+                </div>
+                
+                <div class="form-group">
+                    <label for="message">Mesajınız / Teklif İsteğiniz *</label>
+                    <textarea id="message" name="Mesaj" rows="6" required></textarea>
+                </div>
+                
+                <button type="submit" class="btn btn-primary" style="margin-top: 20px;">GÖNDER <i class="fas fa-paper-plane"></i></button>
+            </form>
+        </div>
+    </section>
+    
+    <section class="map-section">
+        <div class="container animate-on-scroll" data-delay="0.6s">
+            <h2>KONUMUMUZ</h2>
+            
+            <div class="map-wrapper">
+            <iframe 
+    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3056.248384078873!2d32.74443807530863!3d39.98535158696839!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14d34f0e9f0e9f0e%3A0x8f7d9c6e3b5e4f4!2sOstim%20OSB%2C%201354.%20Cadde%2C%2006374%20Yenimahalle%2FAnkara!5e0!3m2!1str!2str!4v1700000000000!5m2!1str!2str" 
+    width="100%" 
+    height="100%" 
+    style="border:0;" 
+    allowfullscreen="" 
+    loading="lazy" 
+    referrerpolicy="no-referrer-when-downgrade">
+</iframe>
+            </div>
+        </div>
+    </section>
+<section class="cta">
+        <div class="container animate-on-scroll" data-delay="0.2s">
+            <h2>PROJENİZE ÖZEL FİYATLANDIRMA İÇİN BİZE ULAŞIN</h2>
+            <a href="iletisim.html" class="btn btn-primary">STOK VE TEKLİF İSTEĞİ <i class="fas fa-arrow-right"></i></a>
+        </div>
+    </section>
+
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-col logo-col">
+                <div class="logo">MK OTOMASYON</div>
+                <p>Güvenilir endüstriyel çözüm ortağınız.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Hızlı Bağlantılar</h4>
+                <ul>
+                    <li><a href="index.html">Ana Sayfa</a></li>
+                    <li><a href="urunler.html">Ürünler</a></li>
+                    <li><a href="hakkimizda.html">Hakkımızda</a></li>
+                    <li><a href="iletisim.html">İletişim</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>İletişim</h4>
+                <p><i class="fas fa-phone"></i> Merkez Ofis: 0312 354 41 00</p>
+                <p><i class="fas fa-envelope"></i> info@mkotomasyon.com.tr</p>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2025 MK Otomasyon. Tüm Hakları Saklıdır.</p>
+        </div>
+    </footer>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Animasyonlar
+            const elements = document.querySelectorAll('.animate-on-scroll');
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const delay = entry.target.dataset.delay || '0s';
+                        entry.target.style.animation = `fadeInUp 0.8s ease-out ${delay} forwards`;
+                        observer.unobserve(entry.target); 
+                    }
+                });
+            }, {
+                threshold: 0.1
+            });
+            elements.forEach(el => { observer.observe(el); });
+
+            // Mobil Menü Toggle İşlevi
+            const menuToggle = document.querySelector('.menu-toggle');
+            const mainNav = document.querySelector('.main-nav');
+
+            menuToggle.addEventListener('click', () => {
+                mainNav.classList.toggle('active');
+            });
+            
+            // YENİ EKLENEN KISIM: Formu Gönderdikten Sonra Sıfırlama
+            const contactForm = document.querySelector('.contact-form');
+            if (contactForm) {
+                contactForm.addEventListener('submit', (event) => {
+                    // Formspree gönderimi başarılı olduktan sonra inputları temizle
+                    setTimeout(() => {
+                        contactForm.reset();
+                    }, 100); 
+                });
+            }
+            
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MK Otomasyon | Ürün Katalogu</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <style>
+        /* Renk Tanımları: Siyah, Altın, Beyaz */
+        :root {
+            --color-black: #0a0a0a;     
+            --color-off-black: #1f1f1f; 
+            --color-white: #ffffff;     
+            --color-gold: #ffc107;      
+            --color-light-gray: #aaaaaa;
+        }
+
+        /* --- Genel Stiller ve Sıfırlama --- */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Arial', sans-serif; 
+            line-height: 1.6;
+            background-color: var(--color-black) !important; 
+            color: var(--color-white) !important;          
+            overflow-x: hidden; 
+        }
+        .container { width: 90%; max-width: 1300px; margin: 0 auto; }
+        h1, h2, h3 { color: var(--color-gold); margin-bottom: 0.5em; text-transform: uppercase; font-weight: 700; }
+        section { padding: 100px 0; border-bottom: 1px solid var(--color-off-black); text-align: center; }
+        
+        /* --- HEADER STİLLERİ --- */
+        .main-header {
+            background-color: var(--color-black);
+            border-bottom: 2px solid var(--color-gold);
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .main-header .container { display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 1.6em; font-weight: 700; color: var(--color-gold); }
+        .logo strong { color: var(--color-white); }
+        .main-nav ul { list-style: none; display: flex; }
+        .main-nav ul li a { text-decoration: none; color: var(--color-white); padding: 10px 15px; display: block; transition: color 0.3s, border-bottom 0.3s; }
+        .main-nav ul li a:hover,
+        .main-nav ul li a.active { color: var(--color-gold); border-bottom: 2px solid var(--color-gold); }
+
+        /* --- SAYFA BAŞLIĞI STİLLERİ --- */
+        .page-hero { padding: 80px 0 40px 0; background-color: var(--color-off-black); text-align: center; }
+        
+        /* --- LOGO CAROUSEL STİLLERİ (22 Marka) --- */
+        .logo-carousel-section {
+            background-color: var(--color-off-black);
+            padding: 40px 0 60px 0; 
+            overflow: hidden; 
+        }
+
+        /* Sonsuz Kaydırma Animasyonu Tanımı */
+        @keyframes scroll {
+            0% { transform: translateX(0); }
+            /* 22 markanın toplam genişliği kadar kaydır */
+            100% { transform: translateX(calc(-180px * 22)); } 
+        }
+
+        .logo-slider {
+            display: flex;
+            /* 22 logonun 2 katı (sonsuz döngü için) */
+            width: calc(180px * 44); 
+            animation: scroll 60s linear infinite; 
+            margin-bottom: 20px;
+        }
+        .logo-slide {
+            width: 180px; 
+            flex-shrink: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0.7;
+            transition: opacity 0.3s;
+            height: 40px;
+        }
+        .logo-slide:hover {
+            opacity: 1;
+        }
+        .logo-slide p {
+            color: var(--color-white); 
+            font-size: 0.9em; 
+            font-weight: 500;
+            white-space: nowrap; 
+        }
+        
+        /* --- ÜRÜN STİLLERİ --- */
+        .product-section { background-color: var(--color-black); text-align: left;}
+        .product-section h2 { margin-top: 0; }
+        /* 4 sütunlu grid yapısı */
+        .product-list { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); 
+            gap: 30px; 
+            margin-top: 30px;
+        }
+        
+        .product-item {
+            background-color: var(--color-off-black);
+            padding: 25px;
+            border-radius: 8px;
+            border-left: 5px solid var(--color-gold);
+            transition: box-shadow 0.3s;
+            min-height: 250px; 
+        }
+        .product-item:hover {
+            box-shadow: 0 0 15px rgba(255, 193, 7, 0.4);
+        }
+        .product-item h3 {
+            color: var(--color-white);
+            font-size: 1.4em;
+            border-bottom: 1px solid var(--color-gold);
+            padding-bottom: 10px;
+            margin-bottom: 10px;
+        }
+        .product-item p {
+            color: var(--color-light-gray);
+            margin-bottom: 5px;
+        }
+        .product-item strong {
+            color: var(--color-gold);
+            font-weight: 600;
+        }
+        
+        /* --- RESPONSIVE BASİT AYARLAR --- */
+        @media (max-width: 768px) {
+            .product-list {
+                grid-template-columns: 1fr;
+            }
+        }
+.logo-slide {
+    width: 250px; /* Her logo için yer */
+    height: 100px; /* Logo bandının yüksekliği */
+    /* Diğer hizalama kodları... */
+}
+.logo-slide img { 
+    /* Bu kodlar logoyu 180px genişliğe sığdırır */
+    max-width: 100%; 
+    max-height: 100%;
+    object-fit: contain; /* Oranını koruyarak sığdırır */
+}
+
+        /* --- CTA ve FOOTER STİLLERİ (Aynı kalmalı) --- */
+        .btn { display: inline-block; padding: 12px 25px; text-decoration: none; border-radius: 5px; font-weight: 600; border: 2px solid transparent; transition: all 0.3s; margin-right: 15px; }
+        .btn-primary { background-color: var(--color-gold); color: var(--color-black); }
+        .btn-primary:hover { background-color: transparent; color: var(--color-gold); border-color: var(--color-gold); }
+        .cta { background-color: var(--color-gold); padding: 60px 0; }
+        .cta .container { display: flex; justify-content: space-between; align-items: center; max-width: 1000px; }
+        .cta h2 { color: var(--color-black); margin: 0; font-size: 2.2em; }
+        .cta .btn { background-color: var(--color-black); color: var(--color-gold); border-color: var(--color-black); padding: 15px 35px; border-radius: 50px; }
+        .cta .btn:hover { background-color: var(--color-off-black) !important; }
+
+        .main-footer { background-color: var(--color-off-black); color: var(--color-white); padding-top: 50px; }
+        .main-footer .container { display: flex; justify-content: space-between; padding-bottom: 30px; flex-wrap: wrap; }
+        .footer-col { flex: 1; min-width: 200px; margin-bottom: 20px; text-align: left; }
+        .footer-col h4 { color: var(--color-gold); margin-bottom: 15px; }
+        .footer-col ul { list-style: none; }
+        .footer-col ul li a { color: var(--color-light-gray); text-decoration: none; display: block; margin-bottom: 8px; transition: color 0.3s; }
+        .footer-col ul li a:hover { color: var(--color-gold); }
+        .copyright { text-align: center; padding: 15px 0; border-top: 1px solid var(--color-off-black); background-color: var(--color-black); }
+
+        /* --- Animasyon Tanımı --- */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-on-scroll { opacity: 0; }
+        /* --- Mobil Uyumlu Navigasyon İkonu --- */
+        .menu-toggle {
+            display: none; /* Varsayılan olarak gizli */
+            color: var(--color-gold);
+            font-size: 1.8em;
+            cursor: pointer;
+        }
+
+        /* --- RESPONSIVE AYARLAR (768px Altı) --- */
+        @media (max-width: 768px) {
+            
+            /* Genel Düzen */
+            .container { width: 95%; }
+            section { padding: 60px 0; }
+            
+            /* Header ve Navigasyon */
+            .main-header .container { 
+                justify-content: space-between; /* Logo ve menü ikonunu ayırır */
+            }
+            .main-nav { 
+                display: none; /* Menüyü mobil görünümde tamamen gizle */
+                position: absolute;
+                top: 60px; /* Header yüksekliğinden sonra başlasın (header height 60px) */
+                left: 0;
+                width: 100%;
+                background-color: var(--color-black);
+                border-top: 1px solid var(--color-gold);
+            }
+            .main-nav.active { /* Tıklandığında menüyü gösterir */
+                display: block;
+            }
+            .main-nav ul {
+                flex-direction: column; /* Menü linklerini alt alta sırala */
+                text-align: center;
+                padding: 10px 0;
+            }
+            .main-nav ul li a {
+                padding: 15px 0;
+                border-bottom: 1px solid var(--color-off-black);
+            }
+            .menu-toggle {
+                display: block; /* Mobil ikonu göster */
+            }
+
+            /* Ana Başlık (Hero) */
+            .hero h1 {
+                font-size: 2.2em;
+            }
+            .hero p {
+                font-size: 1em;
+            }
+            
+            /* Hizmet Kutucukları */
+            .service-list {
+                grid-template-columns: 1fr; /* Tek sütun yap */
+            }
+
+            /* CTA ve Footer */
+            .cta .container {
+                flex-direction: column;
+                text-align: center;
+            }
+            .cta h2 {
+                font-size: 1.5em;
+                margin-bottom: 20px;
+            }
+            .main-footer .container {
+                flex-direction: column;
+            }
+            .footer-col {
+                min-width: 100%;
+                text-align: center;
+                margin-bottom: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="container">
+            <div class="menu-toggle">
+                <i class="fas fa-bars"></i>
+            </div>
+            <div class="logo">MK ELEKTRİK & OTOMASYON</div>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="index.html">Ana Sayfa</a></li>
+                    <li><a href="urunler.html" class="active">Ürünler</a></li>
+                    <li><a href="hakkimizda.html">Hakkımızda</a></li>
+                    <li><a href="iletisim.html">İletişim</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="page-hero">
+        <div class="container animate-on-scroll" data-delay="0.1s">
+            <h1> TEKNOLOJİ VE GÜCÜN KESİŞİM NOKTASI</h1>
+            <p style="color: var(--color-light-gray); font-size: 1.1em;">Siemens, Schneider, Omron ve çok daha fazlası ile tüm projelerinize çözüm ortağıyız.</p>
+        </div>
+    </section>
+
+    <section class="logo-carousel-section">
+        <div class="logo-slider">
+            <div class="logo-slide"><img src="logolar/siemens.png" alt="SIEMENS Logo"></div>
+            <div class="logo-slide"><img src="logolar/schneider.png" alt="Schneider Electric Logo"></div>
+            <div class="logo-slide"><img src="logolar/hes.png" alt="HES Kablo Logo"></div>
+            <div class="logo-slide"><img src="logolar/past.png" alt="PAST ELEKTRİK Logo"></div>
+            <div class="logo-slide"><img src="logolar/safak.png" alt="ŞAFAK Logo"></div>
+            <div class="logo-slide"><img src="logolar/oznur.png" alt="ÖZNÜR Kablo Logo"></div>
+            <div class="logo-slide"><img src="logolar/recber.png" alt="REÇBER Kablo Logo"></div>
+            <div class="logo-slide"><img src="logolar/mutlusan.png" alt="MUTLUSAN Logo"></div>
+            <div class="logo-slide"><img src="logolar/klemsan.png" alt="KLEMSAN Logo"></div>
+            <div class="logo-slide"><img src="logolar/ortac.png" alt="ORTAÇ Logo"></div>
+            <div class="logo-slide"><img src="logolar/3m.png" alt="3M Logo"></div>
+            <div class="logo-slide"><img src="logolar/tp.png" alt="TP ELECTRIC Logo"></div>
+            <div class="logo-slide"><img src="logolar/bemis.png" alt="BEMİS Logo"></div>
+            <div class="logo-slide"><img src="logolar/eraplast.png" alt="ERAPLAST Logo"></div>
+            <div class="logo-slide"><img src="logolar/viko.png" alt="VİKO Logo"></div>
+            <div class="logo-slide"><img src="logolar/erse.png" alt="ERSE Kablo Logo"></div>
+            <div class="logo-slide"><img src="logolar/mete.png" alt="METE ENERJİ Logo"></div>
+            <div class="logo-slide"><img src="logolar/finder.png" alt="FINDER Logo"></div>
+            <div class="logo-slide"><img src="logolar/omron.png" alt="OMRON Logo"></div>
+            <div class="logo-slide"><img src="logolar/hascelik.png" alt="HASÇELİK Logo"></div>
+            <div class="logo-slide"><img src="logolar/philips.png" alt="PHILIPS Logo"></div>
+            <div class="logo-slide"><img src="logolar/osram.png" alt="OSRAM Logo"></div>
+            <div class="logo-slide"><img src="logolar/cata.png" alt="CATA Logo"></div>
+            
+            <div class="logo-slide"><img src="logolar/siemens.png" alt="SIEMENS Logo"></div>
+            <div class="logo-slide"><img src="logolar/schneider.png" alt="Schneider Electric Logo"></div>
+            <div class="logo-slide"><img src="logolar/hes.png" alt="HES Kablo Logo"></div>
+            <div class="logo-slide"><img src="logolar/past.png" alt="PAST ELEKTRİK Logo"></div>
+            <div class="logo-slide"><img src="logolar/safak.png" alt="ŞAFAK Logo"></div>
+            <div class="logo-slide"><img src="logolar/oznur.png" alt="ÖZNÜR Kablo Logo"></div>
+            <div class="logo-slide"><img src="logolar/recber.png" alt="REÇBER Kablo Logo"></div>
+            <div class="logo-slide"><img src="logolar/mutlusan.png" alt="MUTLUSAN Logo"></div>
+            <div class="logo-slide"><img src="logolar/klemsan.png" alt="KLEMSAN Logo"></div>
+            <div class="logo-slide"><img src="logolar/ortac.png" alt="ORTAÇ Logo"></div>
+            <div class="logo-slide"><img src="logolar/3m.png" alt="3M Logo"></div>
+            <div class="logo-slide"><img src="logolar/tp.png" alt="TP ELECTRIC Logo"></div>
+            <div class="logo-slide"><img src="logolar/bemis.png" alt="BEMİS Logo"></div>
+            <div class="logo-slide"><img src="logolar/eraplast.png" alt="ERAPLAST Logo"></div>
+            <div class="logo-slide"><img src="logolar/viko.png" alt="VİKO Logo"></div>
+            <div class="logo-slide"><img src="logolar/erse.png" alt="ERSE Kablo Logo"></div>
+            <div class="logo-slide"><img src="logolar/mete.png" alt="METE ENERJİ Logo"></div>
+            <div class="logo-slide"><img src="logolar/finder.png" alt="FINDER Logo"></div>
+            <div class="logo-slide"><img src="logolar/omron.png" alt="OMRON Logo"></div>
+            <div class="logo-slide"><img src="logolar/hascelik.png" alt="HASÇELİK Logo"></div>
+            <div class="logo-slide"><img src="logolar/philips.png" alt="PHILIPS Logo"></div>
+            <div class="logo-slide"><img src="logolar/osram.png" alt="OSRAM Logo"></div>
+            <div class="logo-slide"><img src="logolar/cata.png" alt="CATA Logo"></div>
+
+        </div>
+    </section>
+    <section class="product-section" id="otomasyon" style="padding-top: 40px;"> 
+        <div class="container animate-on-scroll" data-delay="0.2s">
+            <h2><i class="fas fa-microchip" style="margin-right: 15px;"></i>1. İLERİ OTOMASYON VE KONTROL SİSTEMLERİ</h2>
+            <p style="color: var(--color-light-gray); margin-bottom: 30px;">Endüstriyel otomasyonun kalbi: SIEMENS, Schneider, OMRON ve FINDER'ın PLC, Sürücü ve Sensör çözümleri.</p>
+            
+            <div class="product-list">
+                <div class="product-item animate-on-scroll" data-delay="0.3s">
+                    <h3>PLC, HMI ve Kontrol Üniteleri</h3>
+                    <p><strong>Markalar:</strong> SIEMENS (S7), Schneider (Modicon), OMRON.</p>
+                    <p><strong>Detay:</strong> Modüler ve kompakt PLC'ler, dokunmatik operatör panelleri (HMI) ve endüstriyel PC'ler.</p>
+                    <p><strong>Teknoloji:</strong> Proses ve makine otomasyonu, uzaktan erişim.</p>
+                </div>
+                <div class="product-item animate-on-scroll" data-delay="0.4s">
+                    <h3>Motor Sürücü ve Servo Sistemler</h3>
+                    <p><strong>Markalar:</strong> SIEMENS (Sinamics), Schneider (Altivar).</p>
+                    <p><strong>Detay:</strong> Frekans konvertörleri (VFD), yumuşak yol vericiler (Soft Starter) ve yüksek hassasiyetli servo motor sistemleri.</p>
+                    <p><strong>Kontrol:</strong> Enerji verimliliği, hassas pozisyonlama.</p>
+                </div>
+                <div class="product-item animate-on-scroll" data-delay="0.5s">
+                    <h3>Endüstriyel Röle ve Sensörler</h3>
+                    <p><strong>Markalar:</strong> FINDER, OMRON, Schneider.</p>
+                    <p><strong>Detay:</strong> Ray tipi endüstriyel ve zaman röleleri, yakınlık (proximity), fotoelektrik ve lazer sensörler.</p>
+                    <p><strong>Güvenilirlik:</strong> Yüksek anahtarlama performansı ve hızlı algılama.</p>
+                </div>
+                <div class="product-item animate-on-scroll" data-delay="0.6s">
+                    <h3>Alçak Gerilim Kontaktörler</h3>
+                    <p><strong>Markalar:</strong> Schneider (TeSys), SIEMENS (Sirius).</p>
+                    <p><strong>Detay:</strong> Güç kontrolü ve motor devrelerini açma/kapama için termik korumalı kontaktörler.</p>
+                    <p><strong>Uygulama:</strong> MCC panoları ve kompanzasyon sistemleri.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="product-section" id="salt" style="background-color: var(--color-off-black);">
+        <div class="container animate-on-scroll" data-delay="0.2s">
+            <h2><i class="fas fa-bolt" style="margin-right: 15px;"></i>2. ALÇAK GERİLİM ŞALT VE PANO SİSTEMLERİ</h2>
+            <p style="color: var(--color-light-gray); margin-bottom: 30px;">Enerji kesme/koruma, pano içi düzenleme ve bağlantı ekipmanları.</p>
+            
+            <div class="product-list">
+                <div class="product-item animate-on-scroll" data-delay="0.3s">
+                    <h3>Şalterler ve Koruma Ürünleri</h3>
+                    <p><strong>Markalar:</strong> Schneider, SIEMENS.</p>
+                    <p><strong>Detay:</strong> Kompakt/Açık tip şalterler, Otomatik Sigortalar, Kaçak Akım Şalterleri ve Parafudrlar (AG Koruma).</p>
+                    <p><strong>Kullanım:</strong> Güç dağıtım ve ana besleme panoları.</p>
+                </div>
+                <div class="product-item animate-on-scroll" data-delay="0.4s">
+                    <h3>Kablo Kanalları ve Pano Malzemeleri</h3>
+                    <p><strong>Markalar:</strong> MUTLUSAN, ERAPLAST.</p>
+                    <p><strong>Detay:</strong> Perforeli ve düz tip kablo kanalları, plastik/metal pano kasaları, buatlar ve aksesuarlar.</p>
+                    <p><strong>Düzenleme:</strong> Pano içi kablolama ve ısı yönetimi çözümleri.</p>
+                </div>
+                <div class="product-item animate-on-scroll" data-delay="0.5s">
+                    <h3>Klemens ve Bağlantı Sistemleri</h3>
+                    <p><strong>Markalar:</strong> KLEMSAN, MOLWEX (Ray Klemensler).</p>
+                    <p><strong>Detay:</strong> Vidalı ve yaylı ray klemensler, nötr-topraklama baraları, dağıtım blokları, izolatörler.</p>
+                    <p><strong>Terminasyon:</strong> DIN rayı üzeri hızlı ve güvenli bağlantı.</p>
+                </div>
+                <div class="product-item animate-on-scroll" data-delay="0.6s">
+                    <h3>Endüstriyel Fiş ve Prizler</h3>
+                    <p><strong>Markalar:</strong> TP ELECTRIC, BEMİS, METE ENERJİ, ERAPLAST .</p>
+                    <p><strong>Detay:</strong> Yüksek amperajlı endüstriyel fiş ve prizler (IP44, IP67), kauçuk (şantiye) ve plastik kombine kutular.</p>
+                    <p><strong>Dayanıklılık:</strong> Ağır sanayi ve dış ortam şartlarına uygunluk.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="product-section" id="kablolar">
+        <div class="container animate-on-scroll" data-delay="0.2s">
+            <h2><i class="fas fa-cable-car" style="margin-right: 15px;"></i>3. YÜKSEK KALİTELİ KABLO VE İLETKENLER</h2>
+            <p style="color: var(--color-light-gray); margin-bottom: 30px;">Tüm enerji, data, enstrümantasyon ve yangın kabloları: HES, ÖZNÜR, REÇBER, ERSE ve HASÇELİK.</p>
+            
+            <div class="product-list">
+                <div class="product-item animate-on-scroll" data-delay="0.3s">
+                    <h3>Enerji ve Tesisat Kabloları (Tümü)</h3>
+                    <p><strong>Markalar:</strong> HES Kablo, ÖZNÜR Kablo.</p>
+                    <p><strong>Tipler:</strong> NYA, NYM, TTR, NYY, N2XH (0.6/1 kV Alçak Gerilim kabloları).</p>
+                    <p><strong>Malzeme:</strong> Bakır ve Alüminyum iletkenli tüm standart kablolar.</p>
+                </div>
+                <div class="product-item animate-on-scroll" data-delay="0.4s">
+                    <h3>Yangın ve Halojensiz Kablolar</h3>
+                    <p><strong>Markalar:</strong> REÇBER Kablo, ERSE Kablo.</p>
+                    <p><strong>Tipler:</strong> HFFR (Halojensiz), (N)H(X)H FE180/E90 (Yangına dayanıklı).</p>
+                    <p><strong>Güvenlik:</strong> Yangın algılama ve acil durum sistemleri için kritik kablolar.</p>
+                </div>
+                <div class="product-item animate-on-scroll" data-delay="0.5s">
+                    <h3>Data, Kontrol ve Enstrümantasyon</h3>
+                    <p><strong>Marka:</strong> REÇBER Kablo.</p>
+                    <p><strong>Detay:</strong> CAT6/7, Profibus/Profinet, Kumanda, Silikon ve Esnek/Ekranlı Enstrümantasyon kabloları.</p>
+                    <p><strong>Uygulama:</strong> Otomasyon, haberleşme ve robotik sistemler.</p>
+                </div>
+                <div class="product-item animate-on-scroll" data-delay="0.6s">
+                    <h3>Topraklama ve İletken Sistemleri</h3>
+                    <p><strong>Marka:</strong> HASÇELİK.</p>
+                    <p><strong>Detay:</strong> Galvaniz ve Bakır Topraklama Şeritleri, Topraklama Kazıkları, yıldırımdan korunma elemanları.</p>
+                    <p><strong>Koruma:</strong> Yüksek kalitede topraklama çözümleri.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="product-section" id="montaj" style="background-color: var(--color-off-black);">
+        <div class="container animate-on-scroll" data-delay="0.2s">
+            <h2><i class="fas fa-wrench" style="margin-right: 15px;"></i>4. TESİSAT, AYDINLATMA VE MONTAJ EKİPMANLARI</h2>
+            <p style="color: var(--color-light-gray); margin-bottom: 30px;">Noktasal sonlandırma, estetik tesisat ve profesyonel aydınlatma çözümleri.</p>
+            
+            <div class="product-list">
+                <div class="product-item animate-on-scroll" data-delay="0.3s">
+                    <h3>Anahtar/Priz ve Yapısal Tesisat</h3>
+                    <p><strong>Markalar:</strong> VİKO, BEMİS, ERAPLAST, TP ELECTRIC.</p>
+                    <p><strong>Detay:</strong> Konut ve ticari tip anahtar priz serileri, sıva üstü/altı kutular, buatlar.</p>
+                    <p><strong>Estetik:</strong> Modern ve fonksiyonel tasarım çözümleri.</p>
+                </div>
+                <div class="product-item animate-on-scroll" data-delay="0.4s">
+                    <h3>Profesyonel Aydınlatma Ürünleri</h3>
+                    <p><strong>Markalar:</strong> PHILIPS, OSRAM, CATA.</p>
+                    <p><strong>Detay:</strong> LED ampuller, panel aydınlatmalar, endüstriyel armatürler, dış mekan projektörleri.</p>
+                    <p><strong>Verimlilik:</strong> Yüksek ışık kalitesi ve enerji tasarrufu.</p>
+                </div>
+                <div class="product-item animate-on-scroll" data-delay="0.5s">
+                    <h3>Kablo Papuçları ve Montaj Malzemeleri</h3>
+                    <p><strong>Markalar:</strong> ŞAFAK, PAST ELEKTRİK.</p>
+                    <p><strong>Detay:</strong> Bakır/Alüminyum Papuç ve Yüksükler, 3 fazlı kablo ek muf setleri, izolasyon ve Scotch Bantları.</p>
+                    <p><strong>Sonlandırma:</strong> Güvenilir ve kalıcı kablo sonlandırma.</p>
+                </div>
+                <div class="product-item animate-on-scroll" data-delay="0.6s">
+                    <h3>Spiral Boru ve Rekor Çeşitleri</h3>
+                    <p><strong>Markalar:</strong> ORTAÇ (Spiral Boru, Rekor).</p>
+                    <p><strong>Detay:</strong> Poliamid, PVC, Halojensiz Spiral Borular, IP68 sızdırmazlığa sahip tüm düz ve açılı rekor çeşitleri.</p>
+                    <p><strong>Koruma:</strong> Kablo koruma ve güvenli geçiş sistemleri.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta">
+        <div class="container animate-on-scroll" data-delay="0.2s">
+            <h2>PROJENİZE ÖZEL FİYATLANDIRMA İÇİN BİZE ULAŞIN</h2>
+            <a href="iletisim.html" class="btn btn-primary">STOK VE TEKLİF İSTEĞİ <i class="fas fa-arrow-right"></i></a>
+        </div>
+    </section>
+
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-col logo-col">
+                <div class="logo">MK OTOMASYON</div>
+                <p>Güvenilir endüstriyel çözüm ortağınız.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Hızlı Bağlantılar</h4>
+                <ul>
+                    <li><a href="index.html">Ana Sayfa</a></li>
+                    <li><a href="urunler.html">Ürünler</a></li>
+                    <li><a href="hakkimizda.html">Hakkımızda</a></li>
+                    <li><a href="iletisim.html">İletişim</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>İletişim</h4>
+                <p><i class="fas fa-phone"></i> 0312 345 41 00</p>
+                <p><i class="fas fa-envelope"></i> info@mkotomasyon.com.tr</p>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2025 MK Otomasyon. Tüm Hakları Saklıdır.</p>
+        </div>
+    </footer>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const elements = document.querySelectorAll('.animate-on-scroll');
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const delay = entry.target.dataset.delay || '0s';
+                        entry.target.style.animation = `fadeInUp 0.8s ease-out ${delay} forwards`;
+                        observer.unobserve(entry.target); 
+                    }
+                });
+            }, {
+                threshold: 0.1
+            });
+            elements.forEach(el => { observer.observe(el); });
+        });
+        document.addEventListener('DOMContentLoaded', () => {
+            // Animasyonlar
+            const elements = document.querySelectorAll('.animate-on-scroll');
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const delay = entry.target.dataset.delay || '0s';
+                        entry.target.style.animation = `fadeInUp 0.8s ease-out ${delay} forwards`;
+                        observer.unobserve(entry.target); 
+                    }
+                });
+            }, {
+                threshold: 0.1
+            });
+            elements.forEach(el => { observer.observe(el); });
+
+            // Mobil Menü Toggle İşlevi (YENİ EKLENEN)
+            const menuToggle = document.querySelector('.menu-toggle');
+            const mainNav = document.querySelector('.main-nav');
+
+            menuToggle.addEventListener('click', () => {
+                mainNav.classList.toggle('active');
+            });
+            
+        });
+        const menuToggle = document.querySelector('.menu-toggle');
+            const mainNav = document.querySelector('.main-nav');
+
+            menuToggle.addEventListener('click', () => {
+                mainNav.classList.toggle('active');
+            });
+    </script>
+</body>
+</html>
